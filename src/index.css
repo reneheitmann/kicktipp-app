@@ -36,6 +36,23 @@
   h3 {
     letter-spacing: -0.012em;
   }
+  /* Eingabefelder weiß statt durchsichtig – sonst verschwinden sie auf dem
+     grauen Seitenhintergrund (Preflight setzt transparent, und Auswahllisten
+     verlieren mit appearance: none den Browser-Hintergrund). Im base-Layer,
+     damit bg-Utilities an einzelnen Feldern weiter greifen. */
+  select,
+  textarea,
+  input:not([type='checkbox']):not([type='radio']):not([type='range']) {
+    background-color: white;
+  }
+  /* Druck-Feedback für Links wie bei iOS (kurzes Abdunkeln beim Antippen
+     statt erst beim Loslassen). */
+  a {
+    transition: opacity 150ms var(--ease-out);
+  }
+  a:active {
+    opacity: 0.6;
+  }
 }
 
 :root {
@@ -45,12 +62,25 @@
      bis ein Admin unter "Erscheinungsbild" etwas anderes einstellt. */
   --color-primary: #0f172a;
   --color-primary-hover: #1e293b;
+
+  /* Gemeinsame Kurven für alle Übergänge: kräftiges ease-out für Eintritte/
+     Druck-Feedback, iOS-Sheet-Kurve für Popups von unten. */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
 html,
 body,
 #root {
   height: 100%;
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  /* App-Shell mit eigenem Scroll-Container: kein Gummiband/Pull-to-Refresh
+     der ganzen Seite, der Inhalt selbst federt weiterhin. */
+  overscroll-behavior: none;
 }
 
 body {
@@ -60,7 +90,67 @@ body {
   background: var(--color-slate-50);
   color: var(--color-slate-900);
   -webkit-font-smoothing: antialiased;
-  -webkit-tap-highlight-color: transparent;
+}
+
+/* Beträge und Platzierungen untereinander bündig (wie im Kontoauszug). */
+table {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Bedienelemente: Tippen ohne 300ms-Verzögerung, Langdruck markiert keinen
+   Button-Text. Inhaltstext bleibt markierbar. */
+button,
+a,
+[role='button'] {
+  touch-action: manipulation;
+}
+button,
+[role='button'] {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Systemsteuerelemente in der Akzentfarbe (wie Apples Tint). */
+input[type='checkbox'],
+input[type='radio'] {
+  accent-color: var(--color-primary);
+}
+
+/* Auswahllisten im iOS-Stil: eigener Chevron statt Browser-Pfeil. Bewusst
+   außerhalb eines Layers, damit das rechte Padding Tailwinds px-3 schlägt. */
+select {
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none' stroke='%236e6e73' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 4.5 6 7.5 9 4.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  padding-right: 2.25rem;
+}
+
+/* iOS zoomt in Eingabefelder unter 16px hinein und nicht wieder heraus –
+   auf Touch-Geräten daher mindestens 16px (Zoom bleibt erlaubt). */
+@media (pointer: coarse) {
+  input,
+  select,
+  textarea {
+    font-size: max(16px, 1em);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    transition-duration: 1ms !important;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .material {
+    background-color: white !important;
+    backdrop-filter: none !important;
+  }
 }
 
 /* Touch-Targets: alle interaktiven Elemente mind. 44px hoch (Apple HIG / Material Guideline) */
