@@ -39,7 +39,7 @@ export function InstancePickerPage({ onConnected }: { onConnected: (instance: Sa
         paddingBottom: 'calc(1rem + env(safe-area-inset-bottom, 0px))',
       }}
     >
-      <h1 className="mb-1 text-xl font-semibold text-slate-900">Spielrunde wählen</h1>
+      <h1 className="mb-1 text-[1.75rem] leading-tight font-bold text-slate-900">Spielrunde wählen</h1>
       <p className="mb-6 text-sm text-slate-500">
         Wähle eine gespeicherte Spielrunde oder füge eine neue hinzu – jede Spielrunde ist eine eigenständige
         Kicktipp-Auswertung mit eigenen Daten.

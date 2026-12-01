@@ -28,7 +28,7 @@ export function ImpressumPage() {
 
   return (
     <div className="mx-auto max-w-3xl p-4 sm:p-6">
-      <h1 className="mb-2 text-xl font-semibold text-slate-900">Impressum</h1>
+      <h1 className="mb-2 text-[1.75rem] leading-tight font-bold text-slate-900">Impressum</h1>
       <p className="mb-6 text-sm text-slate-500">Angaben gemäß § 5 TMG für {appName}.</p>
 
       {profile?.role === 'admin' && (

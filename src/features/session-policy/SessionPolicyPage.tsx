@@ -57,7 +57,7 @@ export function SessionPolicyPage() {
 
   return (
     <div className="p-4 sm:p-6">
-      <h1 className="mb-1 text-xl font-semibold text-slate-900">Sitzungsdauer</h1>
+      <h1 className="mb-1 text-[1.75rem] leading-tight font-bold text-slate-900">Sitzungsdauer</h1>
       <p className="mb-6 text-sm text-slate-500">
         Nach dieser Zeit wird jede einzelne angemeldete Sitzung automatisch beendet – unabhängig davon, ob sie aktiv
         genutzt wird. Andere gleichzeitig angemeldete Geräte desselben Nutzers sind davon nicht betroffen.

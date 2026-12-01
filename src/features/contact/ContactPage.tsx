@@ -32,7 +32,7 @@ export function ContactPage() {
 
   return (
     <div className="p-4 sm:p-6">
-      <h1 className="mb-6 text-xl font-semibold text-slate-900">Kontakt</h1>
+      <h1 className="mb-6 text-[1.75rem] leading-tight font-bold text-slate-900">Kontakt</h1>
 
       <div className="rounded-xl border border-slate-200 bg-white p-4">
         <p className="mb-4 text-sm text-slate-500">

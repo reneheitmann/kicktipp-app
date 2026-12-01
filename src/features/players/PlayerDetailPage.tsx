@@ -102,7 +102,7 @@ export function PlayerDetailPage() {
       )}
 
       <div className="mb-1 flex flex-wrap items-center justify-between gap-2">
-        <h1 className="text-xl font-semibold text-slate-900">{player.name}</h1>
+        <h1 className="text-[1.75rem] leading-tight font-bold text-slate-900">{player.name}</h1>
         <SeasonFilter seasons={seasons} value={seasonFilter} onChange={setSeasonFilter} />
       </div>
       <p className="mb-6 text-sm text-slate-500">Kicktipp: {player.kicktipp_name || '—'}</p>

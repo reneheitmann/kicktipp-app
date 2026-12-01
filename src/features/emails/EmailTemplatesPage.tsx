@@ -60,7 +60,7 @@ export function EmailTemplatesPage() {
       </Link>
 
       <div className="mb-4 flex items-center justify-between">
-        <h1 className="text-xl font-semibold text-slate-900">E-Mail-Vorlagen</h1>
+        <h1 className="text-[1.75rem] leading-tight font-bold text-slate-900">E-Mail-Vorlagen</h1>
         <Button onClick={openCreate}>+ Vorlage</Button>
       </div>
 

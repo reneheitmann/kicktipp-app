@@ -263,7 +263,7 @@ export function SendEmailPage() {
   return (
     <div className="p-4 sm:p-6">
       <div className="mb-6 flex items-center justify-between">
-        <h1 className="text-xl font-semibold text-slate-900">E-Mail versenden</h1>
+        <h1 className="text-[1.75rem] leading-tight font-bold text-slate-900">E-Mail versenden</h1>
         <Link to="/emails/vorlagen" className="text-sm font-medium text-slate-600 hover:underline">
           Vorlagen verwalten →
         </Link>
