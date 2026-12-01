@@ -10,6 +10,7 @@ import { listPlayerProfileLinks } from '../players/playerProfileLinksApi'
 import { listZahlungen } from '../players/zahlungenApi'
 import { listPlayerTransactions } from '../balances/balancesApi'
 import { centsToEuros } from '../../lib/money'
+import { todayIsoDate } from '../../lib/format'
 import type { PasswordPolicy, Player, UserRole } from '../../types/database'
 import { useMobileInstance } from '../../mobile/MobileInstanceContext'
 import { getPushPermissionState, isPushEnabled, removeCurrentDevicePushToken, requestPushPermissionAndRegister } from '../../mobile/push'
@@ -168,7 +169,7 @@ export function MyAccountPage() {
       const url = URL.createObjectURL(blob)
       const a = document.createElement('a')
       a.href = url
-      a.download = `meine-daten-${new Date().toISOString().slice(0, 10)}.json`
+      a.download = `meine-daten-${todayIsoDate()}.json`
       a.click()
       URL.revokeObjectURL(url)
     } catch (err) {

@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react'
 import { Modal } from '../../components/ui/Modal'
 import { Button } from '../../components/ui/Button'
 import { parseEuroInput, type Cents } from '../../lib/money'
+import { todayIsoDate } from '../../lib/format'
 import type { Season, ZahlungTyp } from '../../types/database'
 
 interface ZahlungFormProps {
@@ -16,7 +17,7 @@ export function ZahlungForm({ playerName, seasons, initialSeasonId, onClose, onS
   const [typ, setTyp] = useState<ZahlungTyp>('einzahlung')
   const [seasonId, setSeasonId] = useState(initialSeasonId ?? (seasons.length === 1 ? seasons[0].id : ''))
   const [betrag, setBetrag] = useState('')
-  const [datum, setDatum] = useState(new Date().toISOString().slice(0, 10))
+  const [datum, setDatum] = useState(todayIsoDate)
   const [notiz, setNotiz] = useState('')
   const [error, setError] = useState<string | null>(null)
   const [submitting, setSubmitting] = useState(false)
