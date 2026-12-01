@@ -63,7 +63,7 @@ export function AppShell() {
         Zum Inhalt springen
       </a>
       {/* Desktop-Sidebar */}
-      <aside className="hidden w-60 shrink-0 flex-col overflow-y-auto border-r border-slate-200 bg-white p-4 md:flex">
+      <aside className="hidden w-60 shrink-0 flex-col overflow-y-auto border-r border-black/5 bg-white/70 p-4 backdrop-blur-xl md:flex">
         <div className="mb-6 flex items-center gap-2 px-2 text-lg font-semibold text-slate-900">
           {mobileInstance ? (
             <button type="button" onClick={mobileInstance.switchInstance} title="Spielrunde wechseln">
@@ -80,7 +80,10 @@ export function AppShell() {
         <UserFooter name={profile?.name} role={profile?.role} baseRole={profile?.base_role} onSignOut={signOut} />
       </aside>
 
-      <div className="flex min-h-0 flex-1 flex-col">
+      {/* Scroll-Container ist diese Spalte (nicht <main>), damit der
+          mobile Header sticky darüber liegt und der Inhalt unter dem
+          durchscheinenden Material hindurchscrollt (Apple-Variante). */}
+      <div className="flex min-h-0 flex-1 flex-col overflow-x-hidden overflow-y-auto">
         {/* Mobile Top-Bar: Hamburger öffnet die Navigation (ersetzt die
             frühere Bottom-Nav), Konto-Button rechts wie bisher. "relative",
             damit das Dropdown darunter direkt an der Hamburger-Ecke andockt
@@ -95,7 +98,7 @@ export function AppShell() {
             CSS-Generierungsreihenfolge zweier gleich spezifischer
             Tailwind-Utilities abzuhängen. */}
         <header
-          className="relative flex items-center justify-between gap-2 border-b border-slate-200 bg-white px-4 py-3 md:hidden"
+          className="sticky top-0 z-10 flex items-center justify-between gap-2 border-b border-black/10 bg-white/75 px-4 py-3 backdrop-blur-xl backdrop-saturate-150 md:hidden"
           style={{ paddingTop: 'calc(0.75rem + env(safe-area-inset-top, 0px))' }}
         >
           <div className="flex min-w-0 items-center gap-2">
@@ -224,7 +227,7 @@ export function AppShell() {
         <main
           id="main-content"
           tabIndex={-1}
-          className="min-w-0 flex-1 overflow-x-hidden overflow-y-auto outline-none"
+          className="min-w-0 flex-1 outline-none"
         >
           <Outlet />
           {/* Echtes Spacer-Element statt padding-bottom auf <main> selbst

@@ -119,7 +119,7 @@ export function MatchdayDetailPage() {
       </Link>
 
       <div className="mb-6 flex items-center gap-2">
-        <h1 className="text-xl font-semibold text-slate-900">Spieltag {matchday.nummer}</h1>
+        <h1 className="text-[1.75rem] leading-tight font-bold text-slate-900">Spieltag {matchday.nummer}</h1>
         <Badge tone={matchday.status === 'abgerechnet' ? 'positive' : 'warning'}>{matchday.status}</Badge>
       </div>
 

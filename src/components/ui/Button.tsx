@@ -15,7 +15,7 @@ export function Button({
 }: ButtonHTMLAttributes<HTMLButtonElement> & { variant?: Variant }) {
   return (
     <button
-      className={`rounded-lg px-4 py-2.5 text-sm font-medium transition active:scale-[0.99] disabled:opacity-50 ${variantClasses[variant]} ${className}`}
+      className={`rounded-full px-5 py-2.5 text-sm font-medium transition active:scale-[0.97] disabled:opacity-50 ${variantClasses[variant]} ${className}`}
       {...props}
     />
   )

@@ -131,7 +131,7 @@ export function SeasonsPage() {
   return (
     <div className="p-4 sm:p-6">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-        <h1 className="text-xl font-semibold text-slate-900">Saison</h1>
+        <h1 className="text-[1.75rem] leading-tight font-bold text-slate-900">Saison</h1>
         <div className="flex items-center gap-2">
           {canManage && (
             <select

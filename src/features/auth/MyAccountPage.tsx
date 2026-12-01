@@ -251,7 +251,7 @@ export function MyAccountPage() {
 
   return (
     <div className="p-4 sm:p-6">
-      <h1 className="mb-6 text-xl font-semibold text-slate-900">Mein Profil</h1>
+      <h1 className="mb-6 text-[1.75rem] leading-tight font-bold text-slate-900">Mein Profil</h1>
 
       <div className="mb-6 rounded-xl border border-slate-200 bg-white p-4">
         <h2 className="mb-3 text-base font-semibold text-slate-900">Stammdaten</h2>

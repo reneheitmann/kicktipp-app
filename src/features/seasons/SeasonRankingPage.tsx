@@ -95,7 +95,7 @@ export function SeasonRankingPage() {
       </Link>
 
       <div className="mb-6 flex flex-wrap items-center gap-2">
-        <h1 className="text-xl font-semibold text-slate-900">Gesamtwertung – {season.name}</h1>
+        <h1 className="text-[1.75rem] leading-tight font-bold text-slate-900">Gesamtwertung – {season.name}</h1>
         <Badge tone={season.gesamtwertung_status === 'abgerechnet' ? 'positive' : 'warning'}>
           {season.gesamtwertung_status}
         </Badge>

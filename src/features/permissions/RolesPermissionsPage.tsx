@@ -79,7 +79,7 @@ export function RolesPermissionsPage() {
 
   return (
     <div className="p-4 sm:p-6">
-      <h1 className="mb-1 text-xl font-semibold text-slate-900">Rollen & Berechtigungen</h1>
+      <h1 className="mb-1 text-[1.75rem] leading-tight font-bold text-slate-900">Rollen & Berechtigungen</h1>
       <p className="mb-6 text-sm text-slate-500">
         Legt fest, welche der 3 Rollen welche Funktionen nutzen darf. Jede Zeile zeigt, auf welcher Seite das
         jeweilige Recht greift – die Zeile "Seite sichtbar" blendet dabei die komplette Seite (Menüpunkt + Route) aus,

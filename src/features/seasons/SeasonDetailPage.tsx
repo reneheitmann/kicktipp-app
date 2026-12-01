@@ -446,7 +446,7 @@ export function SeasonDetailPage() {
       <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div>
           <div className="flex items-center gap-2">
-            <h1 className="text-xl font-semibold text-slate-900">{season.name}</h1>
+            <h1 className="text-[1.75rem] leading-tight font-bold text-slate-900">{season.name}</h1>
             <Badge tone={SEASON_STATUS_TONE[season.status]}>{SEASON_STATUS_LABELS[season.status]}</Badge>
           </div>
           <p className="mt-1 text-sm text-slate-500">

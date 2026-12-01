@@ -64,7 +64,7 @@ export function LogsPage() {
   return (
     <div className="p-4 sm:p-6">
       <div className="mb-1 flex items-center justify-between gap-3">
-        <h1 className="text-xl font-semibold text-slate-900">Logs & Diagnose</h1>
+        <h1 className="text-[1.75rem] leading-tight font-bold text-slate-900">Logs & Diagnose</h1>
         <Button variant="danger" onClick={handleClear} disabled={clearing || logs.length === 0}>
           {clearing ? 'Löschen...' : 'Logs leeren'}
         </Button>

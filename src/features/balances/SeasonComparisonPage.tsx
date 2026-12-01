@@ -174,7 +174,7 @@ export function SeasonComparisonPage() {
 
   return (
     <div className="p-4 sm:p-6">
-      <h1 className="mb-6 text-xl font-semibold text-slate-900">Saisonvergleich</h1>
+      <h1 className="mb-6 text-[1.75rem] leading-tight font-bold text-slate-900">Saisonvergleich</h1>
 
       {error && <p role="alert" className="mb-4 text-sm text-red-600">{error}</p>}
 

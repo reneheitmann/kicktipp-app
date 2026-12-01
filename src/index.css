@@ -1,7 +1,41 @@
 @import 'tailwindcss';
 
 @theme {
-  --font-sans: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, system-ui, 'Segoe UI', Roboto, sans-serif;
+
+  /* Apple-Variante: die slate-Palette wird zentral auf Apples neutrale
+     Systemgrautöne umgebogen, statt hunderte slate-Klassen im Code
+     anzufassen. Textstufen (500 aufwärts) bleiben WCAG-AA-konform:
+     500 = #6e6e73 erreicht 5,1:1 auf Weiß bzw. 4,5:1 auf #f2f2f7. */
+  --color-slate-50: #f2f2f7;
+  --color-slate-100: #e9e9ee;
+  --color-slate-200: #e0e0e5;
+  --color-slate-300: #d1d1d6;
+  --color-slate-400: #aeaeb2;
+  --color-slate-500: #6e6e73;
+  --color-slate-600: #545458;
+  --color-slate-700: #3a3a3c;
+  --color-slate-800: #2c2c2e;
+  --color-slate-900: #1d1d1f;
+  --color-slate-950: #000000;
+
+  /* Etwas großzügigere, "weichere" Radien wie bei iOS-Karten/-Buttons. */
+  --radius-lg: 0.625rem;
+  --radius-xl: 0.875rem;
+  --radius-2xl: 1.25rem;
+}
+
+@layer base {
+  /* Große Schrift enger laufen lassen, kleine bleibt bei 0 (größenabhängiges
+     Tracking wie in Apples UI-Typografie). Im base-Layer, damit Tailwind-
+     Utilities an einzelnen Stellen weiterhin gewinnen. */
+  h1 {
+    letter-spacing: -0.021em;
+  }
+  h2,
+  h3 {
+    letter-spacing: -0.012em;
+  }
 }
 
 :root {
@@ -21,6 +55,12 @@ body,
 
 body {
   margin: 0;
+  /* Gruppierter Hintergrund (iOS systemGroupedBackground): weiße Karten
+     heben sich davon ab, ohne Schatten zu brauchen. */
+  background: var(--color-slate-50);
+  color: var(--color-slate-900);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
 }
 
 /* Touch-Targets: alle interaktiven Elemente mind. 44px hoch (Apple HIG / Material Guideline) */

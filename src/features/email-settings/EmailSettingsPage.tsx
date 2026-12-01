@@ -140,7 +140,7 @@ export function EmailSettingsPage() {
 
   return (
     <div className="p-4 sm:p-6">
-      <h1 className="mb-6 text-xl font-semibold text-slate-900">E-Mail-Versand</h1>
+      <h1 className="mb-6 text-[1.75rem] leading-tight font-bold text-slate-900">E-Mail-Versand</h1>
 
       <form className="mb-6 max-w-xl space-y-4 rounded-xl border border-slate-200 bg-white p-4" onSubmit={handleSubmit}>
         {error && <p role="alert" className="text-sm text-red-600">{error}</p>}
