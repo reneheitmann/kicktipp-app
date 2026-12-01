@@ -62,7 +62,7 @@ export function ResetPasswordPage() {
   return (
     <div className="flex min-h-full items-center justify-center bg-slate-50 px-4 py-12">
       <div className="w-full max-w-sm rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200 sm:p-8">
-        <h1 className="mb-1 text-xl font-semibold text-slate-900">{appName}</h1>
+        <h1 className="mb-1 text-[1.75rem] leading-tight font-bold text-slate-900">{appName}</h1>
         <p className="mb-4 text-sm text-slate-500">
           {isInvite
             ? `Willkommen! Für dich wurde ein Konto angelegt. Lege jetzt ein Passwort fest, um dich zum ersten Mal anzumelden – ohne dieses Passwort kannst du dich nicht einloggen.`

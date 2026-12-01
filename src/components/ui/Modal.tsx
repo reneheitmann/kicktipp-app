@@ -65,7 +65,12 @@ export function Modal({
 
   return (
     <div
-      className="fixed inset-0 z-20 flex items-end justify-center bg-black/40 sm:items-center"
+      // Einblenden per @starting-style (Tailwinds starting:-Variante), ganz ohne
+      // JS: Scrim blendet auf, das Sheet fährt am Handy mit der iOS-Kurve
+      // von unten herein, am Desktop skaliert es leicht mittig auf.
+      // ponytail: kein Ausblenden – das Modal wird vom Aufrufer sofort
+      // entfernt; dafür bräuchte es einen verzögerten onClose in allen Aufrufern.
+      className="fixed inset-0 z-20 flex items-end justify-center bg-black/40 transition-opacity duration-300 starting:opacity-0 sm:items-center"
       onClick={(event) => {
         if (event.target === event.currentTarget) onClose()
       }}
@@ -75,7 +80,8 @@ export function Modal({
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        className="max-h-[90svh] w-full overflow-y-auto rounded-t-2xl bg-white p-5 shadow-xl sm:max-w-md sm:rounded-2xl"
+        className="max-h-[90svh] w-full overflow-y-auto overscroll-contain rounded-t-2xl bg-white p-5 shadow-xl transition-[translate,scale,opacity] duration-[400ms] ease-[var(--ease-drawer)] starting:translate-y-full sm:max-w-md sm:rounded-2xl sm:duration-200 sm:ease-[var(--ease-out)] sm:starting:translate-y-0 sm:starting:scale-95 sm:starting:opacity-0"
+        style={{ paddingBottom: 'calc(1.25rem + env(safe-area-inset-bottom, 0px))' }}
       >
         <div className="mb-4 flex items-center justify-between">
           <h2 id={titleId} className="text-base font-semibold text-slate-900">
@@ -84,9 +90,13 @@ export function Modal({
           <button
             onClick={onClose}
             aria-label="Schließen"
-            className="rounded-lg px-2 py-1 text-slate-500 hover:bg-slate-100"
+            // Runder grauer Schließen-Knopf wie bei iOS-Sheets; das
+            // sichtbare Rund bleibt klein, die Trefferfläche 44px.
+            className="-mr-2 flex h-11 w-11 items-center justify-center rounded-full text-slate-500 transition-transform active:scale-90"
           >
-            ✕
+            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-slate-100 text-xs font-semibold" aria-hidden="true">
+              ✕
+            </span>
           </button>
         </div>
         {children}

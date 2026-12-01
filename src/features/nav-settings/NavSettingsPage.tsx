@@ -66,7 +66,7 @@ export function NavSettingsPage() {
 
   return (
     <div className="p-4 sm:p-6">
-      <h1 className="mb-1 text-xl font-semibold text-slate-900">Menü verwalten</h1>
+      <h1 className="mb-1 text-[1.75rem] leading-tight font-bold text-slate-900">Menü verwalten</h1>
       <p className="mb-6 text-sm text-slate-500">
         Legt Reihenfolge und Bezeichnung der Menüpunkte fest – gilt für alle User, unabhängig von deren Rolle. Ob ein
         Menüpunkt für eine Rolle überhaupt sichtbar ist, wird weiterhin über Rollen & Berechtigungen gesteuert. Ein

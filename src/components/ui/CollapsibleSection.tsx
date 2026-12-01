@@ -51,7 +51,7 @@ export function CollapsibleSection({ title, count, actions, defaultOpen = true, 
           aria-expanded={open}
           className="flex items-center gap-1.5 text-base font-semibold text-slate-900"
         >
-          <span className={`inline-block text-slate-500 transition-transform ${open ? 'rotate-90' : ''}`}>▶</span>
+          <Chevron open={open} className="text-slate-500" />
           {title}
           {count !== undefined && <span className="font-normal text-slate-500">({count})</span>}
         </button>
@@ -59,5 +59,23 @@ export function CollapsibleSection({ title, count, actions, defaultOpen = true, 
       </div>
       {open && children}
     </div>
+  )
+}
+
+/** Chevron im Stil von SF Symbols ("chevron.right"), dreht sich beim Aufklappen nach unten. */
+export function Chevron({ open, className = '' }: { open: boolean; className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 12 12"
+      aria-hidden="true"
+      className={`h-3 w-3 shrink-0 transition-transform duration-200 ease-[var(--ease-out)] ${open ? 'rotate-90' : ''} ${className}`}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M4.5 2.5 8 6l-3.5 3.5" />
+    </svg>
   )
 }

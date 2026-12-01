@@ -71,7 +71,7 @@ export function LegalSettingsPage() {
 
   return (
     <div className="p-4 sm:p-6">
-      <h1 className="mb-1 text-xl font-semibold text-slate-900">Datenschutz &amp; Impressum</h1>
+      <h1 className="mb-1 text-[1.75rem] leading-tight font-bold text-slate-900">Datenschutz &amp; Impressum</h1>
       <p className="mb-6 text-sm text-slate-500">
         Diese Angaben erscheinen ohne Login auf den öffentlichen Seiten{' '}
         <a href="/datenschutz" target="_blank" rel="noreferrer" className="underline">

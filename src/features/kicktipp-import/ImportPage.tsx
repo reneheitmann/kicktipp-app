@@ -286,7 +286,7 @@ export function ImportPage() {
   return (
     <div className="p-4 sm:p-6">
       <div className="mb-4 flex items-center justify-between">
-        <h1 className="text-xl font-semibold text-slate-900">Kicktipp-Import: Platzierungen</h1>
+        <h1 className="text-[1.75rem] leading-tight font-bold text-slate-900">Kicktipp-Import: Platzierungen</h1>
         <Link to="/import/tipper" className="text-sm font-medium text-slate-600 hover:underline">
           Stattdessen Tipperliste (Spieler) importieren →
         </Link>

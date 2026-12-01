@@ -157,7 +157,7 @@ export function TipperImportPage() {
         ← Zurück zum Platzierungs-Import
       </Link>
 
-      <h1 className="mb-1 text-xl font-semibold text-slate-900">Tipperliste importieren</h1>
+      <h1 className="mb-1 text-[1.75rem] leading-tight font-bold text-slate-900">Tipperliste importieren</h1>
       <p className="mb-4 text-sm text-slate-500">
         Importiert Spieler (und optional Logins) aus dem Kicktipp-Datenexport „Tipperliste" (Spielleiter &gt;
         Mitgliederverwaltung &gt; Datenexport). Bereits vorhandene Spieler bzw. Logins werden automatisch erkannt

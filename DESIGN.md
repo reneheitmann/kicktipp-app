@@ -1,15 +1,16 @@
 ---
 name: Kicktipp Auswertung
-description: Ruhiges Verwaltungstool für eine private Kicktipp-Tipprunde — Einsätze, Gewinne, Konten
+description: Ruhiges Verwaltungstool für eine private Kicktipp-Tipprunde — Einsätze, Gewinne, Konten, in Apple-Optik
 colors:
   primary: "#b51a00"
   primary-hover: "#9f1700"
-  ink: "#0f172a"
-  ink-muted: "#64748b"
-  border: "#e2e8f0"
+  ink: "#1d1d1f"
+  ink-muted: "#6e6e73"
+  border: "#e0e0e5"
+  input-border: "#d1d1d6"
   surface: "#ffffff"
-  surface-subtle: "#f8fafc"
-  surface-subtle-2: "#f1f5f9"
+  background: "#f2f2f7"
+  fill: "#e9e9ee"
   positive: "#059669"
   positive-small: "#047857"
   positive-bg: "#ecfdf5"
@@ -18,57 +19,61 @@ colors:
   negative: "#b91c1c"
   negative-bg: "#fef2f2"
 typography:
-  title:
-    fontFamily: "system-ui, 'Segoe UI', Roboto, sans-serif"
-    fontSize: "1.25rem"
-    fontWeight: 600
-    lineHeight: 1.4
+  largeTitle:
+    fontFamily: "-apple-system, BlinkMacSystemFont, system-ui, 'Segoe UI', Roboto, sans-serif"
+    fontSize: "1.75rem"
+    fontWeight: 700
+    lineHeight: 1.25
+    letterSpacing: "-0.021em"
   body:
-    fontFamily: "system-ui, 'Segoe UI', Roboto, sans-serif"
+    fontFamily: "-apple-system, BlinkMacSystemFont, system-ui, 'Segoe UI', Roboto, sans-serif"
     fontSize: "1rem"
     fontWeight: 400
     lineHeight: 1.5
   bodySmall:
-    fontFamily: "system-ui, 'Segoe UI', Roboto, sans-serif"
+    fontFamily: "-apple-system, BlinkMacSystemFont, system-ui, 'Segoe UI', Roboto, sans-serif"
     fontSize: "0.875rem"
     fontWeight: 400
     lineHeight: 1.5
   label:
-    fontFamily: "system-ui, 'Segoe UI', Roboto, sans-serif"
+    fontFamily: "-apple-system, BlinkMacSystemFont, system-ui, 'Segoe UI', Roboto, sans-serif"
     fontSize: "0.75rem"
     fontWeight: 500
     lineHeight: 1.4
 rounded:
-  sm: "8px"
-  md: "12px"
-  lg: "16px"
+  lg: "10px"
+  xl: "14px"
+  2xl: "20px"
   full: "9999px"
 spacing:
   sm: "8px"
   md: "12px"
   lg: "16px"
   xl: "24px"
+motion:
+  ease-out: "cubic-bezier(0.23, 1, 0.32, 1)"
+  ease-drawer: "cubic-bezier(0.32, 0.72, 0, 1)"
 components:
   button-primary:
     backgroundColor: "{colors.primary}"
     textColor: "#ffffff"
-    rounded: "{rounded.sm}"
-    padding: "10px 16px"
+    rounded: "{rounded.full}"
+    padding: "10px 20px"
   button-primary-hover:
     backgroundColor: "{colors.primary-hover}"
   button-secondary:
-    backgroundColor: "{colors.surface-subtle-2}"
+    backgroundColor: "{colors.fill}"
     textColor: "{colors.ink}"
-    rounded: "{rounded.sm}"
-    padding: "10px 16px"
+    rounded: "{rounded.full}"
+    padding: "10px 20px"
   button-danger:
     backgroundColor: "{colors.negative-bg}"
     textColor: "{colors.negative}"
-    rounded: "{rounded.sm}"
-    padding: "10px 16px"
+    rounded: "{rounded.full}"
+    padding: "10px 20px"
   card:
     backgroundColor: "{colors.surface}"
-    rounded: "{rounded.md}"
+    rounded: "{rounded.xl}"
     padding: "16px"
   badge:
     rounded: "{rounded.full}"
@@ -79,219 +84,231 @@ components:
 
 ## 1. Overview
 
-**Creative North Star: "Der Ruhige Kontoauszug"**
+**Creative North Star: "Der Ruhige Kontoauszug" – in Apple-Optik**
 
-Dieses System ist bewusst so gestaltet, wie ein gut gemachter Kontoauszug
-wirkt: nichts lenkt von den Zahlen ab, jede Fläche hat einen klaren Zweck,
-und die einzige Farbe, die sich Aufmerksamkeit nimmt, ist die Primärfarbe —
-sparsam auf Buttons und aktive Navigation begrenzt. Es gibt keine Hero-
-Bereiche, keine Marketing-Sprache, keine Dekoration, die nicht auch eine
-Funktion trägt. Für eine private Tippgemeinschaft mit gemischt
-technikaffinen Nutzern (auch Eltern, auch am Handy) muss die Oberfläche auf
-den ersten Blick verständlich sein, nicht beeindruckend.
+Die App soll wirken wie ein gut gemachter Kontoauszug in einer Apple-App:
+nichts lenkt von den Zahlen ab, jede Fläche hat einen klaren Zweck, und die
+einzige Farbe, die Aufmerksamkeit bekommt, ist die Primärfarbe. Die Formensprache
+folgt iOS/macOS (Systemschrift, Systemgrau, gruppierte weiße Karten auf
+hellgrauem Grund, durchscheinende Navigation, Sheets von unten), die Haltung
+bleibt die eines seriösen Finanzwerkzeugs. Für eine private Tippgemeinschaft
+mit gemischt technikaffinen Nutzern (auch Eltern, auch am Handy) muss die
+Oberfläche auf den ersten Blick verständlich sein, nicht beeindruckend.
 
-Das System lehnt explizit ab, was PRODUCT.md als Anti-Referenz nennt:
-typisches SaaS-Marketing-Design (Gradient-Hero, große Claims, Feature-
-Grids) und einen verspielten Consumer-App-Look. Es bleibt näher an
-Banking-/Buchhaltungs-Software als an einer Landingpage.
+Abgelehnt bleibt, was PRODUCT.md als Anti-Referenz nennt: SaaS-Marketing-
+Design (Gradient-Hero, große Claims, Feature-Grids) und ein verspielter
+Consumer-Look. Apple-Optik heißt hier Zurückhaltung und Präzision, nicht
+Effekte.
 
 **Key Characteristics:**
-- Eine einzige Akzentfarbe, sparsam eingesetzt (Buttons, aktive Navigation)
-- Flächen über Rand + Weißraum definiert, nicht über Schatten
-- Ein einziger Schriftschnitt (system-ui-Stack), Hierarchie über Größe/Gewicht statt Font-Wechsel
-- Karten als wiederkehrendes, immer gleiches Grundmuster
-- Semantische Statusfarben (Grün/Amber/Rot) ausschließlich für Geld-Zustände, nie dekorativ
+- Eine einzige Akzentfarbe, sparsam eingesetzt
+- Weiße Karten auf systemgrauem Grund, abgegrenzt über Fläche statt Schatten
+- Ein Schriftschnitt (Systemschrift), Hierarchie über Größe, Gewicht und Tracking
+- Durchscheinendes Material nur für schwebende Chrome (Kopfzeile, Seitenleiste, Menü)
+- Bewegung nur mit Zweck: Druck-Feedback, Sheets, Menüs vom Auslöser aus
+- Statusfarben (Grün/Amber/Rot) ausschließlich für Geld-Zustände
 
 ## 2. Colors
 
-Eine zurückhaltende Neutralpalette (Slate) trägt fast die gesamte
-Oberfläche; Farbe wird nur dort eingesetzt, wo sie eine Bedeutung trägt
-(Aktion, Status, Marke).
+Die Tailwind-`slate`-Palette ist in `src/index.css` (`@theme`) zentral auf
+Apples neutrale Systemgrautöne umgebogen. Im Code steht deshalb weiter
+`slate-*`, gerendert wird Systemgrau – neue Komponenten nutzen ebenfalls
+`slate-*`, keine eigenen Grauwerte.
 
 ### Primary
-- **Gedecktes Ziegelrot** (`#b51a00`): Primär-Buttons, aktive Navigation
-  (Sidebar/Mobile-Menü). Zur Laufzeit unter Admin → Erscheinungsbild
-  konfigurierbar (`--color-primary` / `--color-primary-hover` CSS-Variablen,
-  siehe `src/index.css` und `AppBrandingProvider`); der hier dokumentierte
-  Wert ist der aktuell eingestellte, nicht zwingend der Code-Default
-  (`#0f172a`, identisch mit der Ink-Farbe, greift nur bis ein Admin etwas
-  anderes wählt).
-- **Gedecktes Ziegelrot, dunkel** (`#9f1700`): Hover-Zustand von
-  Primär-Elementen.
+- **Gedecktes Ziegelrot** (`#b51a00`): Primär-Buttons, aktive Navigation.
+  Zur Laufzeit unter Admin → Erscheinungsbild konfigurierbar
+  (`--color-primary` / `--color-primary-hover`, siehe `src/index.css` und
+  `AppBrandingProvider`); der hier dokumentierte Wert ist der aktuell
+  eingestellte, nicht der Code-Default (`#0f172a`).
+- **Gedecktes Ziegelrot, dunkel** (`#9f1700`): Hover-Zustand.
 
-### Neutral
-- **Tinte** (`#0f172a`, Tailwind `slate-900`): Haupttext, Überschriften,
-  Eingabefeld-Fokusrand (bewusst unabhängig von der Primärfarbe, siehe
-  Named Rule unten).
-- **Tinte, gedämpft** (`#64748b`, `slate-500`): jeder gedämpfte Text
-  (Sekundärtext, Beschreibungen, Zeitstempel, Platzhalter, Hilfstexte,
-  "Keine Treffer"-Meldungen) — die einzige gedämpfte Textstufe im System.
-  `slate-400` wird für Text nicht mehr verwendet: es unterschreitet mit
-  2,56:1 sogar die 3:1-Schwelle für große Texte (Audit-Fund, behoben).
-- **Rand** (`#e2e8f0`, `slate-200`): Kartenrahmen, Listentrenner.
-- **Fläche** (`#ffffff`): Kartenhintergrund, Modal-Hintergrund.
-- **Fläche, gedämpft** (`#f8fafc` / `#f1f5f9`, `slate-50`/`slate-100`):
-  Hover-Zustand auf Listenzeilen und sekundären Buttons.
+### Neutral (Systemgrau, gemappt auf `slate-*`)
+| Token | Wert | Einsatz |
+| --- | --- | --- |
+| `slate-50` | `#f2f2f7` | Seitenhintergrund (systemGroupedBackground), Hover auf Zeilen |
+| `slate-100` | `#e9e9ee` | Sekundär-Buttons, Füllflächen |
+| `slate-200` | `#e0e0e5` | Kartenrand, Trennlinien |
+| `slate-300` | `#d1d1d6` | Rand von Eingabefeldern |
+| `slate-400` | `#aeaeb2` | nur Nicht-Text (Icons, Linien) – nie für Text |
+| `slate-500` | `#6e6e73` | gedämpfter Text (5,1:1 auf Weiß, 4,5:1 auf `slate-50`) |
+| `slate-600`–`700` | `#545458` / `#3a3a3c` | Sekundärtext mit mehr Gewicht |
+| `slate-900` | `#1d1d1f` | Haupttext, Überschriften, Fokusrand |
 
 ### Status (nur für Geld-/Zustandsanzeigen)
-- **Guthaben-Grün** (`#059669`, `emerald-600`): ausschließlich für große,
-  fette Headline-Beträge (`text-lg`/`text-xl` + `font-semibold`, z. B. "Mein
-  Konto"-Salden) — dort reicht die 3:1-Schwelle für große Texte.
+- **Guthaben-Grün** (`#059669`, `emerald-600`): nur große, fette Beträge
+  (`text-lg`+ und `font-semibold`).
 - **Guthaben-Grün, klein** (`#047857`, `emerald-700`): dieselbe Bedeutung bei
-  normaler Textgröße (Tabellenzellen, `text-sm`-Badges, Listenzeilen) —
-  `emerald-600` unterschreitet dort mit 3,77:1 die 4,5:1-Schwelle für
-  normalen Text (Audit-Fund, behoben). Faustregel: groß+fett → `emerald-600`,
-  alles andere → `emerald-700`.
-- **Offen-Amber** (`#b45309` Text / `#fffbeb` Fläche, `amber-700/50`):
-  offene Beträge, Warnungen — bereits bei jeder Textgröße AA-konform (5,02:1).
-- **Fehler-Rot** (`#b91c1c` Text / `#fef2f2` Fläche, `red-700/50`):
-  Löschen-Aktionen, Fehlermeldungen — ebenfalls bei jeder Textgröße
-  AA-konform (6,47:1).
+  normaler Textgröße. Faustregel: groß+fett → `emerald-600`, sonst `emerald-700`.
+- **Offen-Amber** (`#b45309` / `#fffbeb`): offene Beträge, Warnungen.
+- **Fehler-Rot** (`#b91c1c` / `#fef2f2`): Löschen-Aktionen, Fehlermeldungen.
+
+Apples knallige Systemfarben (`systemGreen` usw.) werden bewusst nicht
+übernommen – sie verfehlen auf Weiß den Kontrast für Text.
 
 ### Named Rules
-**The One Accent Rule.** Die Primärfarbe erscheint ausschließlich auf
-Primär-Buttons und der aktiven Navigation. Nirgendwo sonst — keine farbigen
-Icons, keine farbigen Überschriften, keine farbigen Ränder als Deko.
+**The One Accent Rule.** Die Primärfarbe erscheint auf Primär-Buttons, der
+aktiven Navigation und – als System-Tint wie bei Apple – auf Checkboxen/
+Radiobuttons (`accent-color`). Nirgendwo sonst: keine farbigen Icons,
+Überschriften oder Deko-Ränder.
 
-**The Focus-Stays-Neutral Rule.** Eingabefelder fokussieren immer mit
-`slate-900`-Rand (`focus:border-slate-900`, 84 Vorkommen im Code), nicht mit
-der konfigurierbaren Primärfarbe. Das hält Formulare lesbar, egal welche
-Primärfarbe ein Admin wählt (manche Primärfarben wären als Fokusring zu
-grell oder zu kontrastarm).
+**The Focus-Stays-Neutral Rule.** Eingabefelder fokussieren mit
+`focus:border-slate-900`, nicht mit der konfigurierbaren Primärfarbe – das
+hält Formulare lesbar, egal welche Primärfarbe ein Admin wählt.
 
 **The 4.5:1 Rule.** Jede Textfarbe muss gegen ihren Hintergrund WCAG AA
-erreichen: 4,5:1 bei normaler Textgröße, 3:1 erst ab `text-lg`/`18px` +
-`font-semibold` oder größer. Vor dem Einsatz einer neuen Textfarbe den
-Kontrast rechnen, nicht schätzen — `slate-400` als Textfarbe und
-`emerald-600` bei kleiner Schrift waren beide ein Fehlschluss aus "sieht auf
-den ersten Blick lesbar aus".
+erreichen: 4,5:1 bei normaler Größe, 3:1 erst ab `text-lg` + `font-semibold`.
+Vor jeder neuen Textfarbe den Kontrast rechnen, nicht schätzen – auch gegen
+`slate-50`, den grauen Seitenhintergrund.
 
 ## 3. Typography
 
-**Body/Display Font:** `system-ui, 'Segoe UI', Roboto, sans-serif` (ein
-einziger Schriftschnitt für die gesamte App, kein zweiter für Überschriften).
-
-**Character:** Neutral, plattformnativ, unauffällig — die Schrift soll auf
-jedem Gerät sofort vertraut wirken, nicht "gestaltet". Hierarchie entsteht
-über Größe und Gewicht, nicht über Font-Wechsel.
+**Schrift:** `-apple-system, BlinkMacSystemFont, system-ui, …` – auf Apple-
+Geräten SF Pro mit optischer Größenanpassung, sonst die jeweilige
+Systemschrift. Ein einziger Schriftschnitt, kein zweiter für Überschriften.
 
 ### Hierarchy
-- **Title** (600, 1.25rem/20px, 1.4): Seitenüberschriften (`h1`), z. B.
-  "Willkommen, {Name}", "Spieler", "Saison".
-- **Body** (400, 1rem/16px, 1.5): Formulareingaben, primärer Fließtext,
-  Button-Beschriftungen bei größeren Buttons.
-- **Body Small** (400, 0.875rem/14px, 1.5): Sekundärtext, Tabellenzellen,
-  Kartenbeschreibungen — der mit Abstand am häufigsten verwendete Textstil.
-- **Label** (500, 0.75rem/12px, 1.4): Badges, Formular-Labels, Captions,
-  Hilfstexte unter Eingabefeldern.
+- **Large Title** (700, 1.75rem/28px, `leading-tight`, Tracking −0.021em):
+  Seitenüberschrift (`h1`). Klassen: `text-[1.75rem] leading-tight font-bold`.
+- **Section** (600, 1rem): Abschnittsüberschriften (`h2`/`h3`, Tracking −0.012em).
+- **Body** (400, 1rem): Eingaben, Fließtext.
+- **Body Small** (400, 0.875rem): Tabellenzellen, Sekundärtext – häufigster Stil.
+- **Label** (500, 0.75rem): Badges, Formular-Labels, Hilfstexte.
 
 ### Named Rules
-**The No-Display-Font Rule.** Es gibt keine "Hero"-Typografie. Auch die
-größte Überschrift (`text-xl`, 20px) bleibt klein gegenüber typischen
-Marketing-Displaygrößen — konsequent, weil das System kein Aufmerksamkeit
-heischendes Brand-Erlebnis sein soll, sondern ein Arbeitswerkzeug.
+**Size-Specific Tracking.** Große Schrift läuft enger (h1 −0.021em, h2/h3
+−0.012em, global im `base`-Layer gesetzt), kleine bleibt bei 0. Keine feste
+`letter-spacing` für alle Größen.
 
-## 4. Elevation
+**Large Title, kein Hero.** Der Seitentitel ist Apples „Large Title“, nicht
+mehr. Keine größeren Display-Größen, keine Marketing-Typografie.
 
-Das System ist bewusst flach: Karten und Listen grenzen sich über
-`border` + `bg-white` gegen den `slate-50`-Seitenhintergrund ab, nicht über
-Schatten. Zwei Ausnahmen davon sind gezielt eingesetzt: das Modal
-(`shadow-xl`), weil es tatsächlich über anderem Inhalt schwebt, und die
-"Betont"-Stufe (`shadow-md`) für einzelne Elemente mit hoher Priorität, um
-sie gegenüber gleich aussehenden Nebenkarten abzuheben.
+**Tabular Numbers.** Tabellen nutzen `tabular-nums` (global), damit Beträge
+und Platzierungen bündig untereinanderstehen.
+
+## 4. Elevation & Materials
+
+Flach im Ruhezustand: Karten grenzen sich als weiße Fläche gegen den
+systemgrauen Hintergrund ab (plus `slate-200`-Rand), nicht über Schatten.
+
+### Materials
+Durchscheinendes Material (`bg-white/70–90` + `backdrop-blur-xl`, Klasse
+`material`) ist schwebender Chrome vorbehalten: mobile Kopfzeile (Inhalt
+scrollt darunter), Desktop-Seitenleiste, Handy-Menü. Nie auf Karten oder
+Inhalt, nie zwei helle Materialien übereinander.
+
+**Wichtig:** `backdrop-filter` macht ein Element zum Bezugsrahmen für
+`position: fixed`-Kinder. Material deshalb als eigene, leere Hintergrund-
+ebene (`absolute inset-0 -z-10`) einziehen, wenn das Element fixed-Kinder
+hat (siehe mobile Kopfzeile in `AppShell.tsx`).
+
+`prefers-reduced-transparency: reduce` macht alle `.material`-Flächen
+deckend weiß.
 
 ### Shadow Vocabulary
-- **Overlay** (`box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1)`,
-  Tailwind `shadow-xl`): einzig für das Modal, das tatsächlich über anderem
-  Inhalt liegt.
-- **Betont** (`box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1)`,
-  Tailwind `shadow-md`): ein sichtbar stärkerer Schatten für Elemente mit
-  hoher Priorität, ohne die grundsätzliche Flachheit des restlichen Systems
-  aufzugeben. Aktuell einzig auf der "Mein Konto"-Karte auf dem Dashboard
-  (`src/pages/DashboardPage.tsx`, `PlayerBalanceSummary` bzw. die
-  `PlayerBalanceCard`-Instanz mit `title="Mein Konto"`) – bewusst nicht auf
-  den regulären Spieler-Nebenkarten, die dieselbe Komponente wiederverwenden.
+- **Overlay** (`shadow-xl`): Modal/Sheet.
+- **Menü** (`shadow-lg`): Handy-Menü.
+- **Betont** (`shadow-md`): einzig die „Mein Konto“-Karte auf dem Dashboard.
+
+## 5. Motion
+
+Bewegung nur mit Zweck (Rückmeldung, räumlicher Zusammenhang, Vermeidung
+harter Sprünge). Häufig genutzte, tastaturgesteuerte Aktionen animieren nicht.
+
+| Element | Umsetzung |
+| --- | --- |
+| Druck-Feedback Button | `active:scale-[0.97]`, 150ms `--ease-out` |
+| Druck-Feedback Link | `opacity: 0.6` auf `:active`, 150ms (global) |
+| Sheet (Modal, Handy) | von unten, `starting:translate-y-full`, 400ms `--ease-drawer` |
+| Modal (Desktop) | `starting:scale-95 starting:opacity-0`, 200ms `--ease-out`, mittig |
+| Menü | wächst vom Auslöser (`origin-top-left`, `starting:scale-95`), 200ms |
+| Chevron auf-/zuklappen | `rotate-90`, 200ms `--ease-out` |
 
 ### Named Rules
-**The Flat-By-Default Rule.** Flächen sind im Ruhezustand schattenlos.
-Schatten sind die Ausnahme für Elemente, die entweder wirklich schweben
-(Modal) oder bewusst gegenüber Nebeninhalt hervorgehoben werden sollen
-("Betont"-Stufe), nicht die Standard-Behandlung jeder Karte.
+**Transitions + `@starting-style`, keine Keyframes.** Eintritte über
+Tailwinds `starting:`-Variante, damit alles unterbrechbar bleibt und kein JS
+nötig ist.
 
-## 5. Components
+**Nie aus `scale(0)`.** Eintritte starten bei `scale-95` + `opacity-0`.
 
-Zurückhaltend und präzise: klare Kästen, dezente Radien, keine Verspieltheit.
+**Nur `transform`/`opacity` animieren** (inkl. `translate`/`scale`), nie
+Layout-Eigenschaften; `transition-[…]` mit expliziten Eigenschaften statt `all`.
 
-### Buttons
-- **Shape:** `rounded-lg` (8px).
-- **Primary:** `bg-[var(--color-primary)]` / Text Weiß, `px-4 py-2.5`,
-  `text-sm font-medium`.
-- **Secondary:** `bg-slate-100` / Text `slate-900`, gleiche Maße.
-- **Danger:** `bg-red-50` / Text `red-700`, gleiche Maße.
-- **Hover / Focus:** Primary → `hover:bg-[var(--color-primary-hover)]`;
-  Secondary → `hover:bg-slate-200`; Danger → `hover:bg-red-100`. Alle
-  Varianten: `active:scale-[0.99]` als taktiles Klick-Feedback,
-  `disabled:opacity-50`.
+**Reduced Motion.** `prefers-reduced-motion: reduce` verkürzt alle
+Übergänge global auf 1ms.
 
-### Badges
-- **Style:** `rounded-full`, `px-2.5 py-1`, `text-xs font-medium`.
-- **State/Tone:** `neutral` (slate), `positive` (emerald), `warning`
-  (amber), `negative` (red) — ausschließlich für Status (Saison-/Spieltag-
-  Status, Rollen), nie dekorativ.
+Bekannte Lücke: Modals blenden nicht aus (der Aufrufer entfernt sie sofort),
+und Sheets lassen sich nicht per Wischen schließen – deshalb auch kein Griff.
+
+## 6. Components
+
+### Buttons (`src/components/ui/Button.tsx`)
+- **Shape:** Pille (`rounded-full`), `px-5 py-2.5`, `text-sm font-medium`.
+- **Primary:** `bg-[var(--color-primary)]` / Weiß.
+- **Secondary:** `bg-slate-100` / `slate-900`.
+- **Danger:** `bg-red-50` / `red-700`.
+- **States:** Hover nur über Tailwinds `hover:` (in v4 automatisch auf
+  Hover-fähige Geräte beschränkt), `active:scale-[0.97]`, `disabled:opacity-50`.
 
 ### Cards / Containers
-- **Corner Style:** `rounded-xl` (12px).
-- **Background:** `bg-white` gegen den `slate-50`-Seitenhintergrund.
-- **Shadow Strategy:** keiner im Ruhezustand (siehe Elevation).
-- **Border:** `border border-slate-200`.
-- **Internal Padding:** `p-4` (16px) — mit Abstand häufigstes Muster (38
-  Vorkommen), Standard für jede Karte in der App.
+`rounded-xl border border-slate-200 bg-white p-4` – weiterhin das eine
+Kartenmuster der App. Durch die gemappten Tokens ergibt das 14px Radius und
+einen kaum sichtbaren Rand auf grauem Grund.
 
 ### Inputs / Fields
-- **Style:** `rounded-lg border border-slate-300`, `px-3 py-2`,
-  `text-base`.
-- **Focus:** `focus:border-slate-900 focus:outline-none` (siehe Named Rule
-  "The Focus-Stays-Neutral Rule" in Abschnitt 2) — bewusst nicht die
-  konfigurierbare Primärfarbe.
-- **Touch-Targets:** alle interaktiven Elemente (`button`, `a`, `input`,
-  `select`, `textarea`) mindestens 44px hoch (`min-height: 44px` global in
-  `src/index.css`), passend zur gemischten, auch mobilen Nutzerbasis.
+- `rounded-lg border border-slate-300 px-3 py-2`, weißer Hintergrund (global
+  im `base`-Layer, sonst verschwinden Felder auf dem grauen Grund).
+- Fokus: `focus:border-slate-900 focus:outline-none`.
+- Auswahllisten: `appearance: none` mit eigenem Chevron (global in `index.css`).
+- Auf Touch-Geräten mindestens 16px Schrift (sonst zoomt iOS hinein).
+- Passende Tastatur: `inputMode="decimal"` für Beträge, `type="email"` usw.
+
+### Badges
+`rounded-full px-2.5 py-1 text-xs font-medium`, Töne `neutral`/`positive`/
+`warning`/`negative` – nur für Status, nie dekorativ.
+
+### Chevrons
+`Chevron` aus `CollapsibleSection.tsx` (SF-Symbols-artig) statt ▶/▼-Glyphen
+für Auf-/Zuklappen.
+
+### Modal / Sheet (`src/components/ui/Modal.tsx`)
+Handy: Sheet von unten mit `rounded-t-2xl`, Safe-Area-Abstand unten,
+`overscroll-contain`. Desktop: mittig, `rounded-2xl`. Runder grauer
+Schließen-Knopf (sichtbar 28px, Trefferfläche 44px).
 
 ### Navigation
-- **Desktop:** feste Sidebar links, aktiver Eintrag mit
-  `bg-[var(--color-primary)] text-white`, inaktive Einträge
-  `text-slate-700 hover:bg-slate-100`.
-- **Mobile:** Hamburger-Menü als verankertes Dropdown direkt unter dem
-  Header (kein Bottom-Sheet), gleiche Aktiv-/Hover-Farblogik wie Desktop.
+- **Desktop:** Seitenleiste aus Material, aktiver Eintrag
+  `bg-[var(--color-primary)] text-white`.
+- **Mobile:** durchscheinende, mitlaufende Kopfzeile; Hamburger öffnet ein
+  Menü, das aus der Ecke heraus wächst (kein Bottom-Sheet).
 
-## 6. Do's and Don'ts
+### Touch & Mobile (global in `src/index.css`)
+- Alle interaktiven Elemente mind. 44px hoch **und breit**.
+- Kein Tap-Highlight, `touch-action: manipulation`, kein Markieren von
+  Button-Text, kein Pull-to-Refresh der ganzen Seite.
+- `theme-color` = Seitenhintergrund (`#f2f2f7`).
+- Zoom wird nie gesperrt.
+
+## 7. Do's and Don'ts
 
 ### Do:
-- **Do** die Primärfarbe ausschließlich auf Primär-Buttons und aktiver
-  Navigation verwenden (The One Accent Rule).
-- **Do** jede Karte mit `rounded-xl border border-slate-200 bg-white p-4`
-  aufbauen, statt pro Seite ein neues Kartenmuster zu erfinden.
-- **Do** Status ausschließlich über die drei semantischen Farben
-  (Grün/Amber/Rot) transportieren, nie über zusätzliche Deko-Farben.
-- **Do** Eingabefelder mit `focus:border-slate-900` fokussieren, unabhängig
-  von der eingestellten Primärfarbe.
-- **Do** alle interaktiven Elemente mindestens 44px hoch **und breit** halten
-  (Touch-Target) — auch reine Icon-/Glyph-Buttons wie Favoriten-Sterne.
-- **Do** vor jeder neuen Textfarbe den Kontrast gegen ihren Hintergrund
-  nachrechnen (The 4.5:1 Rule), statt es nach Augenmaß zu entscheiden.
+- **Do** neue Grautöne über `slate-*` nehmen – sie sind bereits Systemgrau.
+- **Do** jede Karte als `rounded-xl border border-slate-200 bg-white p-4` bauen.
+- **Do** Seitentitel als Large Title (`text-[1.75rem] leading-tight font-bold`).
+- **Do** Buttons über die `Button`-Komponente (Pille), nicht mit eigenen Klassen.
+- **Do** Popups über `Modal`, Auf-/Zuklappen über `CollapsibleSection`/`Chevron`.
+- **Do** Eintritte mit `starting:` + `--ease-out`/`--ease-drawer`.
+- **Do** vor jeder neuen Textfarbe den Kontrast rechnen (auch gegen `slate-50`).
+- **Do** mobile Änderungen am echten Gerät prüfen (Unschärfe, Tippgefühl,
+  Safe-Areas, Tastatur lassen sich in der Emulation nicht beurteilen).
 
 ### Don't:
-- **Don't** Gradient-Hero-Bereiche, große Marketing-Claims oder
-  Feature-Grids einbauen — kein SaaS-Marketing-Design (PRODUCT.md
-  Anti-Referenz).
-- **Don't** einen verspielten Consumer-App-Look anstreben — das System
-  bleibt näher an Banking-/Buchhaltungssoftware.
-- **Don't** `border-left`/`border-right` größer als 1px als farbigen Akzent
-  auf Karten oder Listenzeilen verwenden.
-- **Don't** Schatten als Standard-Zustand jeder Karte einsetzen — Schatten
-  bleiben die Ausnahme (Modal, künftig: bewusst hervorgehobene Elemente).
-- **Don't** eine zweite Schriftart für Überschriften einführen — Hierarchie
-  entsteht über Größe/Gewicht, nicht über Font-Wechsel.
-- **Don't** `text-slate-400` für Text verwenden (2,56:1, verfehlt WCAG AA).
-- **Don't** `text-emerald-600` bei normaler Textgröße verwenden (3,77:1,
-  verfehlt 4,5:1) — nur ab `text-lg font-semibold` oder größer zulässig.
+- **Don't** Gradient-Hero, Marketing-Claims, Feature-Grids, verspielte Effekte.
+- **Don't** Material/Unschärfe auf Karten oder Inhalt.
+- **Don't** `backdrop-filter` direkt auf ein Element mit `fixed`-Kindern.
+- **Don't** Schatten als Standard-Zustand von Karten.
+- **Don't** eine zweite Schriftart einführen.
+- **Don't** `text-slate-400` für Text oder `text-emerald-600` bei normaler Größe.
+- **Don't** Keyframes für UI-Übergänge, `transition: all`, Eintritt aus `scale(0)`.
+- **Don't** `user-scalable=no`/`maximum-scale` – stattdessen 16px-Eingabefelder.
+- **Don't** `border-left`/`border-right` > 1px als farbigen Akzent.

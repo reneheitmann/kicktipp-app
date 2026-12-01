@@ -61,7 +61,7 @@ export function PasswordPolicyPage() {
 
   return (
     <div className="p-4 sm:p-6">
-      <h1 className="mb-1 text-xl font-semibold text-slate-900">Passwort-Richtlinie</h1>
+      <h1 className="mb-1 text-[1.75rem] leading-tight font-bold text-slate-900">Passwort-Richtlinie</h1>
       <p className="mb-6 text-sm text-slate-500">
         Gilt für die Passwortänderung im eigenen Profil sowie für neu angelegte Benutzer (nicht für den
         automatisch generierten Platzhalter bei „Per E-Mail einladen" – der wird nie sichtbar und sofort durch das

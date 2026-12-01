@@ -191,7 +191,7 @@ export function DashboardPage() {
 
   return (
     <div className="p-4 sm:p-6">
-      <h1 className="mb-6 text-xl font-semibold text-slate-900">Willkommen, {profile?.name}</h1>
+      <h1 className="mb-6 text-[1.75rem] leading-tight font-bold text-slate-900">Willkommen, {profile?.name}</h1>
 
       {error && (
         <p className="mb-6 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-800">

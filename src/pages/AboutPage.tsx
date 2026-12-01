@@ -114,7 +114,7 @@ export function AboutPage() {
 
   return (
     <div className="p-4 sm:p-6">
-      <h1 className="mb-6 text-xl font-semibold text-slate-900">Über {appName}</h1>
+      <h1 className="mb-6 text-[1.75rem] leading-tight font-bold text-slate-900">Über {appName}</h1>
 
       <div className="mb-6 flex items-center gap-4 rounded-xl border border-slate-200 bg-white p-4">
         <img src={iconUrl ?? '/icon.png'} alt="" className="h-14 w-14 shrink-0 rounded-xl object-cover" />

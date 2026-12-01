@@ -5,6 +5,7 @@ import { useAppBranding } from '../../features/app-settings/useAppBranding'
 import { getNavSettings, type NavSettingsValue } from '../../features/nav-settings/navSettingsApi'
 import { useMobileInstance } from '../../mobile/MobileInstanceContext'
 import { Modal } from '../ui/Modal'
+import { Chevron } from '../ui/CollapsibleSection'
 import { applyCustomLabels, applyCustomOrder, groupNavItems, navItems, visibleNavItems, type NavItem } from './navItems'
 
 const linkBaseClasses = 'flex items-center rounded-lg px-3 py-2.5 text-sm font-medium transition'
@@ -63,7 +64,7 @@ export function AppShell() {
         Zum Inhalt springen
       </a>
       {/* Desktop-Sidebar */}
-      <aside className="hidden w-60 shrink-0 flex-col overflow-y-auto border-r border-slate-200 bg-white p-4 md:flex">
+      <aside className="hidden w-60 shrink-0 flex-col overflow-y-auto border-r border-black/5 bg-white/70 p-4 backdrop-blur-xl md:flex material">
         <div className="mb-6 flex items-center gap-2 px-2 text-lg font-semibold text-slate-900">
           {mobileInstance ? (
             <button type="button" onClick={mobileInstance.switchInstance} title="Spielrunde wechseln">
@@ -80,7 +81,10 @@ export function AppShell() {
         <UserFooter name={profile?.name} role={profile?.role} baseRole={profile?.base_role} onSignOut={signOut} />
       </aside>
 
-      <div className="flex min-h-0 flex-1 flex-col">
+      {/* Scroll-Container ist diese Spalte (nicht <main>), damit der
+          mobile Header sticky darüber liegt und der Inhalt unter dem
+          durchscheinenden Material hindurchscrollt (Apple-Variante). */}
+      <div className="flex min-h-0 flex-1 flex-col overflow-x-hidden overflow-y-auto">
         {/* Mobile Top-Bar: Hamburger öffnet die Navigation (ersetzt die
             frühere Bottom-Nav), Konto-Button rechts wie bisher. "relative",
             damit das Dropdown darunter direkt an der Hamburger-Ecke andockt
@@ -95,9 +99,14 @@ export function AppShell() {
             CSS-Generierungsreihenfolge zweier gleich spezifischer
             Tailwind-Utilities abzuhängen. */}
         <header
-          className="relative flex items-center justify-between gap-2 border-b border-slate-200 bg-white px-4 py-3 md:hidden"
+          className="sticky top-0 z-10 flex items-center justify-between gap-2 border-b border-black/10 px-4 py-3 md:hidden"
           style={{ paddingTop: 'calc(0.75rem + env(safe-area-inset-top, 0px))' }}
         >
+          {/* Material als eigene Ebene statt backdrop-filter am Header selbst:
+              backdrop-filter macht ein Element zum Bezugsrahmen für
+              position: fixed – der Klick-daneben-Layer des Menüs unten wäre
+              sonst auf die Header-Höhe beschränkt. */}
+          <div className="material absolute inset-0 -z-10 bg-white/75 backdrop-blur-xl backdrop-saturate-150" aria-hidden="true" />
           <div className="flex min-w-0 items-center gap-2">
             <button
               onClick={() => setNavMenuOpen(true)}
@@ -152,7 +161,9 @@ export function AppShell() {
                   Modal-Backdrops: das Dropdown soll wie ein Menü wirken,
                   nicht wie ein Dialog – Klick daneben schließt es trotzdem. */}
               <div className="fixed inset-0 z-20" onClick={() => setNavMenuOpen(false)} />
-              <nav className="absolute left-4 top-full z-30 mt-1 w-64 max-w-[calc(100vw-2rem)] max-h-[calc(100vh-6rem)] space-y-1 overflow-y-auto rounded-xl border border-slate-200 bg-white p-2 shadow-lg">
+              {/* Wächst aus der Hamburger-Ecke heraus (origin-top-left), statt
+                  aus dem Nichts zu erscheinen – Menü kommt sichtbar vom Auslöser. */}
+              <nav className="absolute left-4 top-full z-30 mt-1 w-64 max-w-[calc(100vw-2rem)] max-h-[calc(100dvh-6rem)] origin-top-left space-y-1 overflow-y-auto overscroll-contain rounded-xl border border-black/5 bg-white/90 p-2 shadow-lg backdrop-blur-xl transition-[scale,opacity] duration-200 ease-[var(--ease-out)] starting:scale-95 starting:opacity-0 material">
                 <NavLinks items={items} variant="mobile" onNavigate={() => setNavMenuOpen(false)} />
               </nav>
             </>
@@ -224,7 +235,7 @@ export function AppShell() {
         <main
           id="main-content"
           tabIndex={-1}
-          className="min-w-0 flex-1 overflow-x-hidden overflow-y-auto outline-none"
+          className="min-w-0 flex-1 outline-none"
         >
           <Outlet />
           {/* Echtes Spacer-Element statt padding-bottom auf <main> selbst
@@ -300,16 +311,16 @@ function NavLinks({
           type="button"
           onClick={toggleAdminOpen}
           aria-expanded={adminOpen}
-          className="mt-4 flex items-center gap-1.5 px-3 text-xs font-semibold uppercase tracking-wide text-slate-400"
+          className="mt-4 flex items-center gap-1.5 px-3 text-xs font-semibold uppercase tracking-wide text-slate-500"
         >
-          <span className={`inline-block transition-transform ${adminOpen ? 'rotate-90' : ''}`}>▶</span>
+          <Chevron open={adminOpen} />
           Administration
         </button>
       )}
       {adminOpen &&
         adminGroups.map(([group, groupItems]) => (
           <div key={group}>
-            <p className="mt-2 px-3 text-xs font-medium text-slate-400">{group}</p>
+            <p className="mt-2 px-3 text-xs font-medium text-slate-500">{group}</p>
             {groupItems.map((item) => (
               <NavLink key={item.to} to={item.to} end={item.to === '/'} onClick={onNavigate} className={linkClassName}>
                 <span>{item.label}</span>

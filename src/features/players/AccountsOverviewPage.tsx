@@ -162,7 +162,7 @@ export function AccountsOverviewPage() {
   return (
     <div className="p-4 sm:p-6">
       <div className="mb-1 flex flex-wrap items-center justify-between gap-2">
-        <h1 className="text-xl font-semibold text-slate-900">Konten-Übersicht</h1>
+        <h1 className="text-[1.75rem] leading-tight font-bold text-slate-900">Konten-Übersicht</h1>
         <SeasonFilter seasons={seasons} value={seasonFilter} onChange={setSeasonFilter} />
       </div>
       <p className="mb-4 text-sm font-medium text-slate-700">
